@@ -11,6 +11,29 @@ typedef int(*Fun)(Base1*);        // x64: this 通过第一个参数传递（RCX
 typedef int(__thiscall* Fun)(Base1*); // x86 MSVC: __thiscall 隐性 this
 #endif
 
+template <class T>
+int compare(const T left, const T right)
+{
+    std::cout << "in template<class T>..." << std::endl;
+    return (left - right);
+}
+
+// 特化模板函数
+template <>
+int compare<const char*>(const char* left, const char* right)
+{
+    std::cout << "in special template< >..." << std::endl;
+
+    return strcmp(left, right);
+}
+
+int compare(const char* left, const char* right)
+{
+    std::cout << "in special func..." << std::endl;
+
+    return strcmp(left, right);
+}
+
 int main()
 {
     Base b;
@@ -49,6 +72,10 @@ int main()
     pb3->get();
     pb3->set(5);
 	pb3->print();
+
+	const char na = 1;
+    const char nb = 2;
+    compare(&na, &nb);
     return 0;
 }
 
