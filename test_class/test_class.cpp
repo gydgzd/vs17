@@ -42,7 +42,7 @@ int main()
     std::cout << &b << std::endl;
 
 
-    Base1 b1;
+    Base1 b1(5);
 	b1.get();
 	b1.set(1);
 	std::cout << &b1 << std::endl;
